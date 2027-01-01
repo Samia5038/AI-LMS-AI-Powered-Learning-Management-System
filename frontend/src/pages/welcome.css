@@ -1,0 +1,46 @@
+.w { background:#f0f7f8; color:#12343f; overflow:hidden; }
+.w-nav { position:sticky; top:0; z-index:5; display:flex; justify-content:space-between; align-items:center; padding:12px 6vw; background:rgba(240,247,248,.75); backdrop-filter:blur(12px); font-size:1.2rem; }
+.w-hero { position:relative; display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:32px; align-items:center; min-height:80vh; padding:40px 6vw; }
+.w-blob { position:absolute; width:420px; height:420px; border-radius:50%; filter:blur(80px); opacity:.55; animation:drift 12s ease-in-out infinite alternate; }
+.w-blob.one { background:#9fded0; top:-80px; left:-80px; }
+.w-blob.two { background:#b5d6f2; bottom:-100px; right:5%; animation-delay:-6s; }
+.w-copy { position:relative; }
+.w-copy h1 { font-size:clamp(2.4rem,5.5vw,4.4rem); letter-spacing:-.03em; }
+.w-copy h1 span { display:block; color:#1f6f8b; animation:rise .6s both; }
+.w-copy p { font-size:1.2rem; max-width:44ch; }
+button.w-cta { font-size:1.1rem; padding:15px 32px; background:#12343f; transition:transform .2s; }
+button.w-cta:hover { transform:translateY(-3px); }
+.w-stage { position:relative; height:380px; }
+.w-float { position:absolute; width:250px; padding:20px; border-radius:22px; background:rgba(255,255,255,.75); backdrop-filter:blur(14px); border:1px solid #fff; box-shadow:0 20px 50px rgba(18,52,63,.15); animation:bob 6s ease-in-out infinite; }
+.w-float small { display:block; color:#1f6f8b; }
+.w-float i { display:block; height:8px; margin-top:12px; border-radius:9px; background:#2a9d8f; }
+.w-float.a { top:10px; left:5%; } .w-float.b { top:140px; right:0; animation-delay:-2s; } .w-float.c { bottom:0; left:15%; animation-delay:-4s; }
+.w-section { padding:64px 6vw; text-align:center; }
+.w-switch { display:inline-flex; padding:5px; background:#dcebee; border-radius:99px; margin:12px 0 28px; }
+.w-switch button { margin:0; padding:9px 28px; background:transparent; color:#12343f; }
+.w-switch button.on { background:#fff; box-shadow:0 2px 10px rgba(18,52,63,.15); }
+.w-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:18px; text-align:left; }
+.w-tile { padding:24px; border-radius:22px; background:#fff; border:1px solid #d3e6e9; animation:rise .5s both; transition:translate .25s, box-shadow .25s; }
+.w-tile:hover { translate:0 -8px; box-shadow:0 18px 36px rgba(31,111,139,.18); }
+.w-end { margin:0 6vw 48px; padding:56px 20px; text-align:center; border-radius:32px; background:#cdeee6; }
+@keyframes rise { from { opacity:0; transform:translateY(20px); } }
+@keyframes bob { 50% { transform:translateY(-16px); } }
+@keyframes drift { to { transform:translate(80px,60px) scale(1.2); } }
+@media (max-width:700px) { .w-stage { height:420px; } }
+@media (prefers-reduced-motion:reduce) { .w * { animation:none !important; } }
+.w-glow { position:absolute; width:320px; height:320px; border-radius:50%; pointer-events:none; left:calc(50% + var(--x,0) * 100% - 160px); top:calc(50% + var(--y,0) * 100% - 160px); background:radial-gradient(circle, rgba(42,157,143,.28), transparent 70%); }
+.w-stage { transform:perspective(900px) rotateY(calc(var(--x,0) * 18deg)) rotateX(calc(var(--y,0) * -14deg)); transition:transform .2s ease-out; }
+.w-marquee { overflow:hidden; white-space:nowrap; background:#12343f; color:#cdeee6; padding:16px 0; font-size:1.2rem; rotate:-1.5deg; scale:1.03; }
+.w-marquee div { display:inline-block; animation:slide 28s linear infinite; }
+@keyframes slide { to { transform:translateX(-50%); } }
+.reveal { opacity:0; transform:translateY(40px); transition:opacity .7s, transform .7s; }
+.reveal.seen { opacity:1; transform:none; }
+.w-play { max-width:520px; margin:20px auto 0; padding:32px; border-radius:28px; background:#12343f; color:#fff; box-shadow:14px 14px 0 #9fded0; }
+.w-play h3 { color:#fff; }
+.w-play button { display:block; width:100%; margin:10px 0; background:#fff; color:#12343f; opacity:1; transition:transform .15s; }
+.w-play button:hover:not(:disabled) { transform:scale(1.03); }
+.w-play button.good { background:#9fded0; } .w-play button.bad { background:#f3b4bd; }
+.w-progress { height:8px; border-radius:9px; background:#2d5562; margin-bottom:20px; }
+.w-progress i { display:block; height:100%; border-radius:9px; background:#9fded0; transition:width .4s; }
+.w-party { font-size:4rem; animation:rise .5s both; }
+@media (prefers-reduced-motion:reduce) { .reveal { opacity:1; transform:none; } .w-stage { transform:none; } }

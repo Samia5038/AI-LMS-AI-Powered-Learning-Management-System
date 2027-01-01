@@ -1,0 +1,8 @@
+.bar { height:12px; background:var(--line); border-radius:99px; margin:4px 0 16px; overflow:hidden; }
+.bar div { height:100%; background:var(--blue); }
+.medal { border:2px dashed var(--line); border-radius:999px 999px 16px 16px; padding:28px 14px 16px; text-align:center; opacity:.65; }
+.medal.earned { opacity:1; border:3px solid var(--ink); background:var(--mark); }
+button.option { display:block; width:100%; text-align:left; background:var(--paper); color:var(--ink); }
+button.option:disabled { opacity:1; }
+button.option.right { background:var(--green); color:#fff; }
+button.option.wrong { background:var(--red); color:#fff; }

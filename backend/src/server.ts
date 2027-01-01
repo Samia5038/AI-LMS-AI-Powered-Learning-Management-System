@@ -1,0 +1,37 @@
+import "dotenv/config";
+import express from "express";
+import cors from "cors";
+import authRoutes from "./routes/auth.js";
+import classRoutes from "./routes/class.js";
+import postRoutes from "./routes/post.js";
+import insightRoutes from "./routes/insights.js";
+import aiRoutes from "./routes/ai.js";
+import teacherRoutes from "./routes/teacher.js";
+import quizRoutes from "./routes/quiz.js";
+import communityRoutes from "./routes/community.js";
+import coachRoutes from "./routes/coach.js";
+import fileRoutes from "./routes/files.js";
+import profileRoutes from "./routes/profile.js";
+import tutorRoutes from "./routes/tutor.js";
+import inboxRoutes from "./routes/inbox.js";
+
+const app = express();
+app.use(cors({ origin: process.env.FRONTEND_URL || "http://localhost:5173" }));
+app.use(express.json());
+app.get("/health", (_req, res) => res.json({ ok: true }));
+app.use("/auth", authRoutes);
+app.use("/classes", classRoutes);
+app.use("/posts", postRoutes);
+app.use("/insights", insightRoutes);
+app.use("/ai", aiRoutes);
+app.use("/teacher", teacherRoutes);
+app.use("/quizzes", quizRoutes);
+app.use("/community", communityRoutes);
+app.use("/coach", coachRoutes);
+app.use("/files", fileRoutes);
+app.use("/profile", profileRoutes);
+app.use("/tutor", tutorRoutes);
+app.use("/inbox", inboxRoutes);
+
+const port = Number(process.env.PORT) || 4000;
+app.listen(port, () => console.log(`Server listening on port ${port}`));

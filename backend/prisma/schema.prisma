@@ -1,0 +1,168 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  TEACHER
+  STUDENT
+}
+
+enum PostType {
+  ANNOUNCEMENT
+  ASSIGNMENT
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  password  String
+  role      Role     @default(STUDENT)
+  createdAt DateTime @default(now())
+
+  teaching    Class[]
+  enrollments Enrollment[]
+  submissions Submission[]
+  attempts    Attempt[]
+  messages    Message[]
+  attendance  Attendance[]
+  attachments Attachment[]
+    photo      String?
+  phone      String?
+  studentNo  String?
+  department String?
+  bio        String?
+}
+
+model Class {
+  id        Int    @id @default(autoincrement())
+  name      String
+  code      String @unique
+  teacherId Int
+
+  teacher    User         @relation(fields: [teacherId], references: [id])
+  students   Enrollment[]
+  posts      Post[]
+  videos     Video[]
+  quizzes    Quiz[]
+  messages   Message[]
+  attendance Attendance[]
+  materials Material[]
+}
+
+model Post {
+  id        Int       @id @default(autoincrement())
+  type      PostType
+  title     String
+  content   String
+  dueDate   DateTime?
+  createdAt DateTime  @default(now())
+
+  classId     Int
+  class       Class        @relation(fields: [classId], references: [id])
+  submissions Submission[]
+  attachments Attachment[]
+}
+
+model Enrollment {
+  id      Int @id @default(autoincrement())
+  userId  Int
+  classId Int
+
+  user  User  @relation(fields: [userId], references: [id])
+  class Class @relation(fields: [classId], references: [id])
+
+  @@unique([userId, classId])
+}
+
+model Submission {
+  id          Int      @id @default(autoincrement())
+  content     String
+  grade       Int?
+  feedback    String?
+  submittedAt DateTime @default(now())
+  postId      Int
+  studentId   Int
+  post        Post     @relation(fields: [postId], references: [id])
+  student     User     @relation(fields: [studentId], references: [id])
+
+  @@unique([postId, studentId])
+}
+
+model Video {
+  id        Int      @id @default(autoincrement())
+  title     String
+  url       String
+  createdAt DateTime @default(now())
+  classId   Int
+  class     Class    @relation(fields: [classId], references: [id])
+}
+
+model Quiz {
+  id        Int       @id @default(autoincrement())
+  title     String
+  questions Json
+  createdAt DateTime  @default(now())
+  classId   Int
+  class     Class     @relation(fields: [classId], references: [id])
+  attempts  Attempt[]
+}
+
+model Attempt {
+  id        Int  @id @default(autoincrement())
+  score     Int
+  quizId    Int
+  studentId Int
+  quiz      Quiz @relation(fields: [quizId], references: [id])
+  student   User @relation(fields: [studentId], references: [id])
+
+  @@unique([quizId, studentId])
+}
+
+model Message {
+  id        Int      @id @default(autoincrement())
+  text      String
+  createdAt DateTime @default(now())
+  classId   Int
+  userId    Int
+  class     Class    @relation(fields: [classId], references: [id])
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+model Attendance {
+  id        Int     @id @default(autoincrement())
+  date      String
+  present   Boolean
+  classId   Int
+  studentId Int
+  class     Class   @relation(fields: [classId], references: [id])
+  student   User    @relation(fields: [studentId], references: [id])
+
+  @@unique([classId, studentId, date])
+}
+
+
+model Attachment {
+  id     Int     @id @default(autoincrement())
+  name   String
+  file   String?
+  url    String?
+  postId Int
+  userId Int
+  post   Post    @relation(fields: [postId], references: [id])
+  user   User    @relation(fields: [userId], references: [id])
+}
+
+model Material {
+  id        Int     @id @default(autoincrement())
+  source    String
+  text      String
+  embedding Float[]
+  classId   Int
+  class     Class   @relation(fields: [classId], references: [id])
+}
