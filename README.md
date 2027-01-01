@@ -2,7 +2,7 @@
 
 A full-stack classroom platform for teachers and students, with AI quizzes, a course chatbot (RAG) and a study coach.
 
-**Demo video:** [add-your-video-link](https://drive.google.com/file/d/1c7zeYEE8PBCaa8LreC0EZkoe1T8IegSi/view?usp=sharing)
+**Demo video:** [video-link](https://drive.google.com/file/d/1c7zeYEE8PBCaa8LreC0EZkoe1T8IegSi/view?usp=sharing)
 
 
 ## Features
